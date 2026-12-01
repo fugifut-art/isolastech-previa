@@ -13,6 +13,78 @@
     return arred.toLocaleString('pt-BR', { maximumFractionDigits: arred % 1 === 0 ? 0 : 1 });
   }
 
+  /* ---------- aviso de cookies (LGPD): o Google Analytics so carrega depois do "Aceitar".
+     Sem data-ga4 no body, nao existe medicao nem aviso. */
+  var GA4 = document.body.getAttribute('data-ga4');
+  var aviso = document.querySelector('[data-cookies]');
+  var CHAVE = 'isolastech-cookies';
+  var gaLigado = false;
+
+  function lerEscolha() { try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; } }
+  function gravarEscolha(v) { try { window.localStorage.setItem(CHAVE, v); } catch (e) { /* sem armazenamento: pergunta de novo */ } }
+
+  function ligarGA() {
+    if (gaLigado || !GA4) return;
+    gaLigado = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    window.gtag('js', new Date());
+    window.gtag('config', GA4);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4);
+    document.head.appendChild(s);
+  }
+
+  function apagarCookiesGA() {
+    var dominio = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').forEach(function (c) {
+      var nome = c.split('=')[0].trim();
+      if (!/^_ga/.test(nome)) return;
+      ['', '; domain=' + location.hostname, '; domain=.' + dominio].forEach(function (d) {
+        document.cookie = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+      });
+    });
+  }
+
+  function medir(evento) {
+    if (gaLigado && window.gtag) window.gtag('event', evento, { pagina: location.pathname });
+  }
+
+  if (GA4 && aviso) {
+    var escolha = lerEscolha();
+    if (escolha === 'aceito') ligarGA();
+    else if (escolha !== 'recusado') aviso.hidden = false;
+
+    aviso.querySelector('[data-cookies-aceitar]').addEventListener('click', function () {
+      gravarEscolha('aceito');
+      aviso.hidden = true;
+      ligarGA();
+    });
+    aviso.querySelector('[data-cookies-recusar]').addEventListener('click', function () {
+      gravarEscolha('recusado');
+      aviso.hidden = true;
+      if (gaLigado) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      apagarCookiesGA();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-cookies-abrir]'), function (b) {
+      b.addEventListener('click', function () {
+        aviso.hidden = false;
+        aviso.querySelector('[data-cookies-recusar]').focus();
+      });
+    });
+
+    // cliques que viram pedido: WhatsApp e telefone
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href');
+      if (href.indexOf('wa.me/') > -1) medir('clique_whatsapp');
+      else if (href.indexOf('tel:') === 0) medir('clique_telefone');
+    });
+  }
+
   /* ---------- menu do celular */
   var botaoMenu = document.querySelector('.menu-btn');
   var menu = document.getElementById('menu');
@@ -156,6 +228,7 @@
       if (v('mensagem')) linhas.push('Preciso resolver: ' + v('mensagem'));
       var url = linkWhats(linhas.join('\n'));
       formWa.setAttribute('data-ultimo-link', url);
+      medir('envio_formulario');
       window.open(url, '_blank', 'noopener');
     });
   }
@@ -178,4 +251,17 @@
     caixa.querySelector('[data-lightbox-fechar]').addEventListener('click', function () { caixa.close(); });
     caixa.addEventListener('click', function (ev) { if (ev.target === caixa) caixa.close(); });
   }
+
+  /* ---------- mapa do Google so carrega quando a pessoa clica (LGPD) */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mapa]'), function (capa) {
+    capa.querySelector('[data-mapa-abrir]').addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.className = 'mapa__frame';
+      f.title = capa.getAttribute('data-titulo');
+      f.src = capa.getAttribute('data-src');
+      f.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+      capa.parentNode.replaceChild(f, capa);
+      f.focus();
+    });
+  });
 })();

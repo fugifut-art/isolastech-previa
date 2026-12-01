@@ -19,14 +19,12 @@
 <meta name="theme-color" content="#004F87">
 <link rel="icon" type="image/png" href="assets/img/ui/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/ui/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;display=swap">
+<link rel="preload" href="assets/fontes/barlow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
 <script src="assets/app.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Isolastech", "description": "Impermeabilizantes, argamassas poliméricas, aditivos e selantes para a construção civil.", "url": "https://fugifut-art.github.io/isolastech-previa/", "logo": "https://fugifut-art.github.io/isolastech-previa/assets/img/ui/logo.png", "telephone": "+55-19-3030-5280", "email": "comercial@isolastech.com.br", "address": {"@type": "PostalAddress", "streetAddress": "Rua Rancho Fundo, 497, Vila Pompéia", "addressLocality": "Vinhedo", "addressRegion": "SP", "postalCode": "13283-180", "addressCountry": "BR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Isolastech", "description": "Impermeabilizantes, argamassas poliméricas, aditivos e selantes para a construção civil.", "url": "https://fugifut-art.github.io/isolastech-previa/", "logo": "https://fugifut-art.github.io/isolastech-previa/assets/img/ui/logo.png", "telephone": "+55-19-3030-5280", "email": "comercial@isolastech.com.br", "address": {"@type": "PostalAddress", "streetAddress": "Rua Rancho Fundo, 497, Vila Pompéia", "addressLocality": "Vinhedo", "addressRegion": "SP", "postalCode": "13283-182", "addressCountry": "BR"}}</script>
 </head>
-<body data-wa="5511983304209">
+<body data-wa="5511983304209" data-ga4="">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo">
@@ -36,6 +34,7 @@
       <a class="menu__link" href="index.html">Início</a>
       <a class="menu__link" href="produtos.html">Produtos</a>
       <a class="menu__link" href="obras.html">Obras</a>
+      <a class="menu__link" href="private-label.html">Private Label</a>
       <a class="menu__link" href="contato.html" aria-current="page">Contato</a>
       <a class="menu__tel" href="tel:+551930305280"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (19) 3030-5280</a>
     </nav>
@@ -73,7 +72,11 @@
         </li>
         <li class="contato__item">
           <span class="contato__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-          <span><span class="contato__rot">Endereço</span><span class="contato__val">Rua Rancho Fundo, 497, Vila Pompéia<br>Vinhedo/SP, CEP 13283-180</span></span>
+          <span><span class="contato__rot">Endereço</span><span class="contato__val">Rua Rancho Fundo, 497, Vila Pompéia<br>Vinhedo/SP, CEP 13283-182</span></span>
+        </li>
+        <li class="contato__item">
+          <span class="contato__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          <span><span class="contato__rot">Horário de atendimento</span><span class="contato__val">Das 8h às 17h</span></span>
         </li>
       </ul>
       <a class="btn btn--sec" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Rancho+Fundo%2C+497%2C+Vinhedo+SP" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg> Como chegar</a>
@@ -119,13 +122,17 @@
       </label>
       <p class="form__erro" data-form-erro hidden>Escreva seu nome para a equipe saber com quem está falando.</p>
       <button class="btn btn--wa btn--lg btn--cheio" type="submit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Enviar pelo WhatsApp</button>
-      <p class="form__nota">O WhatsApp abre com a mensagem pronta. É só enviar.</p>
+      <p class="form__nota">O WhatsApp abre com a mensagem pronta e nada fica guardado no site. Os dados só chegam à Isolastech se você enviar a mensagem, e servem para responder o seu pedido. Veja a <a href="privacidade.html">política de privacidade</a>.</p>
     </form>
   </div>
 </section>
 
 <section class="mapa" aria-label="Mapa">
-  <iframe class="mapa__frame" title="Mapa: Rua Rancho Fundo, 497, Vinhedo/SP" src="https://maps.google.com/maps?q=Rua%20Rancho%20Fundo%2C%20497%2C%20Vila%20Pomp%C3%A9ia%2C%20Vinhedo%20SP&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <div class="mapa__capa" data-mapa data-titulo="Mapa: Rua Rancho Fundo, 497, Vinhedo/SP" data-src="https://maps.google.com/maps?q=Rua%20Rancho%20Fundo%2C%20497%2C%20Vila%20Pomp%C3%A9ia%2C%20Vinhedo%20SP&amp;z=15&amp;output=embed">
+    <span class="mapa__ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span>
+    <p class="mapa__txt"><strong>Rua Rancho Fundo, 497, Vila Pompéia, Vinhedo/SP</strong><br>O mapa é do Google e só carrega quando você clicar.</p>
+    <button class="btn btn--sec" type="button" data-mapa-abrir><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Ver mapa</button>
+  </div>
 </section>
 
 </main>
@@ -152,10 +159,11 @@
     <div class="rodape__col">
       <h2 class="rodape__tit">Contato</h2>
       <ul class="rodape__lista">
-        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <span>Rua Rancho Fundo, 497, Vila Pompéia<br>Vinhedo/SP, CEP 13283-180</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <span>Rua Rancho Fundo, 497, Vila Pompéia<br>Vinhedo/SP, CEP 13283-182</span></li>
         <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <a href="tel:+551930305280">(19) 3030-5280</a></li>
         <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> <a href="https://wa.me/5511983304209?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Isolastech%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">(11) 98330-4209</a></li>
         <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> <a href="mailto:comercial@isolastech.com.br">comercial@isolastech.com.br</a></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <span>Das 8h às 17h</span></li>
       </ul>
     </div>
     <div class="rodape__col">
@@ -163,14 +171,19 @@
       <ul class="rodape__lista rodape__lista--links">
         <li><a href="produtos.html">Produtos</a></li>
         <li><a href="obras.html">Obras</a></li>
+        <li><a href="private-label.html">Private Label</a></li>
         <li><a href="contato.html">Contato</a></li>
         <li><a href="assets/catalogo-isolastech-2026.pdf" download>Catálogo completo (PDF, 12,7 MB)</a></li>
       </ul>
     </div>
   </div>
-  <div class="wrap rodape__base">Isolastech 2026. Todos os direitos reservados.</div>
+  <div class="wrap rodape__base">
+    <p class="rodape__empresa">Isolastech Química Indústria e Comércio de Impermeabilizantes Ltda. CNPJ 44.248.447/0001-50. Isolastech 2026. Todos os direitos reservados.</p>
+    <p class="rodape__legal"><a href="privacidade.html">Política de privacidade e termos de uso</a></p>
+  </div>
 </footer>
 
 <a class="flutuante" href="https://wa.me/5511983304209?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Isolastech%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Orçamento</a>
+
 </body>
 </html>
