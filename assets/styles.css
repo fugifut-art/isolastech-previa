@@ -270,6 +270,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .phero__tit { font-size: clamp(2.2rem, 4vw, 3rem); margin-bottom: 12px; }
 .phero__sub { font-size: 1.2rem; color: var(--tinta); }
 .phero__para { font-size: 1.1rem; }
+/* faixa do catalogo no lugar do painel azul (pedido do cliente em 11/12/2026) */
+.pcapa { display: grid; gap: 14px; }
+.pcapa__img { width: 100%; height: auto; }
+.pcapa__cores { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0; padding-left: 4px; color: var(--tinta); font-size: 1.05rem; font-weight: 600; }
+.pcapa__rot { font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+.pcapa__cor { display: inline-flex; align-items: center; gap: 8px; }
+.pcapa .cor { width: 18px; height: 18px; border: 1px solid #9AA6B2; }
 .fatos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 24px 0 28px; }
 .fatos div { padding: 12px 14px; border: 1px solid var(--linha); border-radius: var(--raio); }
 .fatos dt { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--suave); }
